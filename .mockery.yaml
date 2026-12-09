@@ -1,0 +1,36 @@
+packages:
+    github.com/DALLAC/url-shortener/internal/services/linkService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            LinkStorage:
+            LinkEventProducer:
+    github.com/DALLAC/url-shortener/internal/services/redirectService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            LinkClient:
+            RedisStorage:
+            ClickEventProducer:
+    github.com/DALLAC/url-shortener/internal/services/processors/click_event_processor:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            ClickService:
+    github.com/DALLAC/url-shortener/internal/services/processors/link_event_processor:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            RedirectService:

@@ -1,0 +1,7 @@
+.vscode/
+.env
+bin/
+*.exe
+*.test
+coverage
+coverage.out

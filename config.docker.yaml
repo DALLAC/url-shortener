@@ -1,0 +1,21 @@
+database:
+  host: "postgres"
+  port: 5432
+  username: "admin"
+  password: "admin"
+  name: "url_shortener"
+  ssl_mode: "disable"
+
+kafka:
+  host: "kafka"
+  port: 9094
+  link_events_topic_name: "link.events"
+  click_events_topic_name: "click.events"
+
+redis:
+  host: "redis"
+  port: 6379
+
+LinkServiceSettings:
+  host: "link-service"
+  port: 50051

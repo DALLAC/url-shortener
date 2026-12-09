@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package  link.models.v1;
+option go_package = "github.com/DALLAC/url-shortener/internal/pb/models";
+
+message LinkInfo {
+    uint64 id     = 1; 
+    uint64 user_id   = 2;
+    string original_url  = 3;
+    string short_code    = 4;
+    bool is_active = 5;
+}

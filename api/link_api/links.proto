@@ -1,0 +1,95 @@
+syntax = "proto3";
+package link.service.v1;
+option go_package = "github.com/DALLAC/url-shortener/internal/pb/link_api";
+import "models/link_model.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service LinkService {
+   rpc CreateLink (CreateLinkByUserIdRequest) returns (CreateLinkByUserIdResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/link"
+            body: "*"
+        };
+    }
+
+    rpc ResolveLink (GetLinkByShortCodeRequest) returns (GetLinkByShortCodeResponse);
+
+    rpc GetLinkStats (GetLinkStatsRequest) returns (GetLinkStatsResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/link/{short_code}/stats"
+        };
+    }
+
+    rpc UpsertSubscription (UpsertSubscriptionRequest) returns (UpsertSubscriptionResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/subscription"
+            body: "*"
+        };
+    }
+
+    rpc UpdateLink (UpdateLinkRequest) returns (UpdateLinkResponse) {
+        option (google.api.http) = {
+            put: "/api/v1/link/{short_code}"
+            body: "*"
+        };
+    }
+
+    rpc DisableLink (DisableLinkRequest) returns (DisableLinkResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/link/{short_code}/disable"
+            body: "*"
+        };
+    }
+ }
+
+message CreateLinkByUserIdRequest {
+    uint64 user_id = 1;
+    string original_url = 2;
+}
+
+message CreateLinkByUserIdResponse {
+    link.models.v1.LinkInfo link = 1;
+}
+
+message GetLinkByShortCodeRequest {
+    string short_code = 1;
+}
+
+message GetLinkByShortCodeResponse {
+    link.models.v1.LinkInfo link = 1;
+}
+
+message GetLinkStatsRequest {
+    string short_code = 1;
+}
+
+message GetLinkStatsResponse {
+    uint64 click_count = 1;
+    google.protobuf.Timestamp last_clicked_at = 2;
+}
+
+message UpsertSubscriptionRequest {
+    uint64 user_id = 1;
+    uint64 plan_id = 2;
+}
+
+message UpsertSubscriptionResponse {
+}
+
+message UpdateLinkRequest {
+    uint64 user_id = 1;
+    string short_code = 2;
+    string original_url = 3;
+}
+
+message UpdateLinkResponse {
+}
+
+message DisableLinkRequest {
+    uint64 user_id = 1;
+    string short_code = 2;
+}
+
+message DisableLinkResponse {
+}

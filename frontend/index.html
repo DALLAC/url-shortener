@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>Коротко — управление ссылками</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">↗</span><span>коротко<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Навигация">
+        <a class="nav-link selected" href="#dashboard"><span class="nav-icon">⌂</span> Обзор</a>
+        <a class="nav-link" href="#links"><span class="nav-icon">↗</span> Мои ссылки</a>
+        <a class="nav-link" href="#plans"><span class="nav-icon">◇</span> Тарифы</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="small-plan"><span class="eyebrow">ТЕКУЩИЙ ТАРИФ</span><strong id="sidebar-plan">Free</strong><div class="meter"><span id="sidebar-meter"></span></div><small id="sidebar-quota">0 из 2 ссылок</small></div>
+        <div class="profile"><span class="avatar">К</span><div><strong>Мой профиль</strong><small id="profile-id">Локальный профиль</small></div></div>
+      </div>
+    </aside>
+    <main id="dashboard">
+      <header class="topbar"><span>Личный кабинет <span class="slash">/</span> Обзор</span><button id="refresh" class="button ghost" type="button">↻ Обновить статистику</button></header>
+      <section class="intro">
+        <div><h1>Ваши ссылки,<br>под контролем<span class="accent">.</span></h1><p>Сокращайте адреса, управляйте переходами и следите за результатами.</p></div>
+        <span class="pill"><span class="dot"></span> Пространство ссылок</span>
+      </section>
+      <section class="hero">
+        <div class="hero-copy"><span class="eyebrow">СОЗДАНИЕ ССЫЛКИ</span><h2>Длинное станет коротким.</h2><p>Вставьте адрес и получите ссылку, которой легко поделиться.</p></div>
+        <form id="create-form" class="create-form">
+          <label for="original-url" class="sr-only">Исходный URL</label>
+          <div class="input-wrap"><span aria-hidden="true">↗</span><input id="original-url" type="url" placeholder="https://example.com/your-long-link" required></div>
+          <button class="button primary" id="create-button" type="submit">Сократить <span aria-hidden="true">↗</span></button>
+        </form>
+        <div id="created" class="created" hidden><span>Готово</span><a id="created-url" target="_blank" rel="noopener noreferrer"></a><button class="button ghost" id="copy-created" type="button">Копировать</button></div>
+        <div id="create-feedback" class="feedback" role="status"></div>
+      </section>
+      <section class="metrics" aria-label="Статистика">
+        <article class="metric"><span class="metric-label">Активные ссылки</span><strong id="active-count">0</strong><small id="limit-caption">Лимит 2 ссылки</small></article>
+        <article class="metric"><span class="metric-label">Всего переходов</span><strong id="click-count">0</strong><small>По ссылкам в этом профиле</small></article>
+        <article class="metric"><span class="metric-label">Последний переход</span><strong class="last" id="last-click">—</strong><small id="last-click-caption">Пока без переходов</small></article>
+      </section>
+      <section class="panel" id="links">
+        <div class="panel-heading"><div><h2>Мои ссылки</h2><p>Управляйте адресами и результатами переходов.</p></div><div class="tools"><label class="sr-only" for="filter">Фильтр</label><select id="filter"><option value="all">Все ссылки</option><option value="active">Активные</option><option value="disabled">Отключённые</option></select><button id="refresh-links" class="button ghost" type="button">↻</button></div></div>
+        <div class="table-scroll"><table><thead><tr><th>Ссылка</th><th>Переходы</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="link-rows"></tbody></table></div>
+        <div id="empty" class="empty"><div class="empty-symbol">↗</div><strong>Здесь будут ваши ссылки</strong><p>Создайте первую короткую ссылку выше.</p></div>
+        <div class="panel-footer">Список создаётся и хранится в этом браузере. Статистика загружается с сервера.</div>
+      </section>
+      <section class="panel plans-panel" id="plans">
+        <div class="panel-heading"><div><h2>Ваш тариф</h2><p>Выберите лимит активных ссылок.</p></div></div>
+        <div class="plans">
+          <article class="plan" data-plan="1"><div class="plan-top"><h3>Free</h3><span class="plan-status"></span></div><div class="plan-value">2 <span>активные ссылки</span></div><p>Сокращение ссылок и статистика переходов.</p><button class="button plan-button" type="button" data-switch="1">Выбрать Free</button></article>
+          <article class="plan premium" data-plan="2"><div class="plan-top"><h3>Premium</h3><span class="plan-status"></span></div><div class="plan-value">5 <span>активных ссылок</span></div><p>Больше ссылок с теми же возможностями управления.</p><button class="button plan-button" type="button" data-switch="2">Выбрать Premium</button></article>
+        </div>
+      </section>
+      <footer>Коротко. <span>Сокращатель ссылок</span></footer>
+    </main>
+  </div>
+  <dialog id="edit-dialog"><form id="edit-form"><div class="dialog-heading"><h2>Изменить ссылку</h2><button type="button" class="close" id="close-edit" aria-label="Закрыть">×</button></div><p id="edit-code"></p><label for="edit-url">Новый исходный адрес</label><input id="edit-url" type="url" required><div class="dialog-actions"><button type="button" class="button ghost" id="cancel-edit">Отмена</button><button type="submit" class="button primary">Сохранить</button></div></form></dialog>
+  <dialog id="disable-dialog"><form id="disable-form"><div class="dialog-heading"><h2>Отключить ссылку?</h2><button type="button" class="close" id="close-disable" aria-label="Закрыть">×</button></div><p>Переходы по этой ссылке станут недоступны, а её статистика сохранится.</p><div class="dialog-actions"><button type="button" class="button ghost" id="cancel-disable">Отмена</button><button type="submit" class="button danger">Отключить</button></div></form></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
